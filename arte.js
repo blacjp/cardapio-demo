@@ -1,5 +1,5 @@
 // Ilustrações provisórias das embalagens (até a loja mandar as fotos). Formato por tipo, cor por marca/sabor.
-import { FOTOS, DEITADA, COMBOS } from './fotos.js?v=202612291612';
+import { FOTOS, DEITADA, COMBOS } from './fotos.js?v=202612291614';
 const CORES = [
   [/heineken|sprite|mineiro|guaran|lim[aã]o|kiwi|ma[cç][aã] verde|uva verde|hortel|menta|invictus tradicional/i, '#15803d'], [/stella|crystal|corona|coronita/i, '#e8e4d8'], [/budweiser|brahma|coca-cola(?!.*zero)|red label|campari|dreher|morango|cereja|melancia|frutas vermelhas|red mix|kit kat|doritos|snickers|bacon/i, '#c81e2b'],
   [/skol|cheetos|fandangos|banan|maracuj|frutas amarelas|abacaxi|mel\b|gold|yellow|velho/i, '#eab308'], [/antarctica|petra|pepsi|red bull|ruffles|lays|azul|blueberry|zap|absolut|smirnoff|orloff|askov/i, '#1d4ed8'],

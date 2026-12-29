@@ -1,8 +1,8 @@
 :root{--preto:#0b0b0c;--tinta:#17181b;--cinza:#5c616b;--linha:#e4e6ea;--fundo:#f5f5f3;--papel:#fff;--ouro:#f2b425;--ouro2:#ffcf4d;--verde:#0f7a3d;--verdeclaro:#e5f5eb;--erro:#b42318;--r:16px;--loja:#f5f5f3;--foto:#f0f0ed;--metal:#2b2f34;--claro:#f4f5f2;--apagado:#b3b8bd;--sombra:0 1px 2px #1018280f,0 6px 20px #1018280a}
 *{box-sizing:border-box;margin:0}
-@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291612) format('woff2');font-weight:600 900;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291612) format('woff2');font-weight:400 800;font-display:swap}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:124px;background:var(--loja)}
+@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291614) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291614) format('woff2');font-weight:400 800;font-display:swap}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:142px;background:var(--loja)}
 body{font:16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--loja);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 body.preso{overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation}
@@ -82,15 +82,18 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:#1718
 .busca svg{position:absolute;left:25px;top:12px;width:20px;fill:none;stroke:var(--cinza);stroke-width:2;stroke-linecap:round}
 .busca input{width:100%;height:44px;border:1px solid transparent;background:var(--fundo);border-radius:12px;padding:0 14px 0 42px;font-size:16px}
 .busca input::placeholder{color:var(--cinza)}.busca input:focus{border-color:var(--tinta);background:#fff;outline:0}
-#chips{max-width:1180px;margin:auto;display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none}
+#chips{max-width:1180px;margin:auto;display:flex;overflow-x:auto;padding:6px 6px 0;scrollbar-width:none}
 #chips::-webkit-scrollbar{display:none}
-#chips button{flex:none;min-height:38px;padding:0 14px;border-radius:19px;font-size:14px;font-weight:500;white-space:nowrap;color:#43474f}
-#chips button.sel{background:var(--tinta);color:#fff}
-#chips .todas{position:sticky;left:0;z-index:1;background:#fff;box-shadow:0 0 0 6px #fff;border:1px solid #d3d6db;color:var(--tinta);font-weight:600}
-#chips .ico,.movel>h2 .ico{display:none}
-.ico{width:34px;height:34px;flex:none;overflow:visible}.ico path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.ico path.fino{stroke-width:1.4}
-.ico .nivel{fill:var(--ouro);transform:translateY(9px)}
-@media(hover:hover){.menu:hover{background:#ffffff14}#chips button:not(.sel):hover{background:var(--fundo)}.falar:hover{background:#176f42}}
+#chips button{flex:none;min-width:72px;padding:6px 10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:500;line-height:1.2;white-space:nowrap;color:var(--cinza);border-bottom:3px solid transparent}
+#chips button.sel{color:var(--tinta);font-weight:600;border-color:var(--ouro)}
+#chips .todas{position:sticky;left:-6px;z-index:1;background:#fff;box-shadow:8px 0 8px -4px #fff;color:var(--tinta);font-weight:600}
+.ico{width:32px;height:32px;flex:none;overflow:visible}.ico path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}.ico path.fino{stroke-width:1.4}
+/* O desenho enche de cor quando a categoria está ativa */
+.ico .nivel{fill:var(--viva,#f2b425);transform:translateY(23px);transition:transform .55s cubic-bezier(.3,1.2,.5,1)}
+.sel .ico .nivel,.movel>h2 .nivel,.mapa .nivel{transform:translateY(9px)}
+.movel>h2{display:flex;align-items:center;gap:9px}
+@media(hover:hover){#chips button:hover .nivel{transform:translateY(9px)}}
+@media(hover:hover){.menu:hover{background:#ffffff14}.falar:hover{background:#176f42}}
 
 main{max-width:1204px;margin:auto;padding:22px 12px}
 section{margin-bottom:34px}
