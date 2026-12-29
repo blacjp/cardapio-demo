@@ -1,8 +1,8 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291610';
-import { arte, DEFS } from './arte.js?v=202612291610';
-import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291610';
-import { criarBusca } from './busca.js?v=202612291610';
-import { icone, luz, RECORTES } from './icones.js?v=202612291610';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291612';
+import { arte, DEFS } from './arte.js?v=202612291612';
+import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291612';
+import { criarBusca } from './busca.js?v=202612291612';
+import { icone, luz, RECORTES } from './icones.js?v=202612291612';
 $('#defs').innerHTML = DEFS + RECORTES;
 
 // ---------- Estado ----------
@@ -124,7 +124,7 @@ function agoraNaLoja() {
 }
 function pintarTopo() {
   const s = agoraNaLoja(), e = $('#situacao'); e.textContent = s.texto; e.classList.toggle('fechado', !s.aberta);
-  $('#atalhos').innerHTML = `<div class="regras"><span><small>Entrega</small>${C.loja.prazo} min</span><span><small>Pedido mínimo</small>${reais(C.loja.minimo)}</span></div><a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>`;
+  $('#atalhos').innerHTML = `<div class="regras"><span><small>Entrega</small>${C.loja.prazo} min</span><span><small>Pedido mínimo</small>${reais(C.loja.minimo)}</span></div><a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}<span><span class="longo">Falar no </span>WhatsApp</span></a>`;
 }
 
 // O produto sai da prateleira e cai na caixa térmica
@@ -138,7 +138,7 @@ function voar(origem) {
 // Contato, endereço e horários (horários copiados do cardápio atual da loja)
 function folhaInformacoes() {
   const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291610" alt="" width="300" height="300">
+  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291612" alt="" width="300" height="300">
     <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
     <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
     <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');

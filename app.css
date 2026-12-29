@@ -1,6 +1,7 @@
 :root{--preto:#0b0b0c;--tinta:#17181b;--cinza:#5c616b;--linha:#e4e6ea;--fundo:#f5f5f3;--papel:#fff;--ouro:#f2b425;--ouro2:#ffcf4d;--verde:#0f7a3d;--verdeclaro:#e5f5eb;--erro:#b42318;--r:16px;--loja:#f5f5f3;--foto:#f0f0ed;--metal:#2b2f34;--claro:#f4f5f2;--apagado:#b3b8bd;--sombra:0 1px 2px #1018280f,0 6px 20px #1018280a}
 *{box-sizing:border-box;margin:0}
-@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291610) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291612) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291612) format('woff2');font-weight:400 800;font-display:swap}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:124px;background:var(--loja)}
 body{font:16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--loja);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 body.preso{overflow:hidden}
@@ -64,11 +65,16 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;accent-color:#1718
 .marca,.lateral .logo{overflow:hidden;border-radius:50%;background:#000}
 .marca{width:68px;height:68px;box-shadow:0 0 0 1px #ffffff26}
 .marca img{display:block;width:100%;height:100%;transform:scale(1.3)}
-.topo h1{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.estado{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:14px;color:#c9ccd1}
+/* Letreiro neon: acende falhando ao abrir e dá uma piscada de tempos em tempos */
+.topo h1{width:max-content;max-width:100%;font:800 20px/1 Rokkitt,Rockwell,Georgia,serif;letter-spacing:0;white-space:nowrap;color:#7dffb0;border:2px solid;border-radius:9px;padding:8px 11px 6px;box-shadow:0 0 16px #2bd97655,inset 0 0 12px #2bd97640;text-shadow:0 0 12px #2bd976;animation:neon 1.3s .25s backwards,pisca 7s 3s infinite}
+@keyframes neon{0%,18%,30%,46%{opacity:.18}22%,36%,60%,to{opacity:1}}
+@keyframes pisca{0%,90%,94%,to{opacity:1}92%,97%{opacity:.35}}
+@media(max-width:419px){.atalhos .longo{display:none}}
+@media(max-width:379px){.topo h1{font-size:18px;padding:7px 9px 5px}}
+.estado{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:14px;color:#c9ccd1}
 .estado::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#35c46f}.estado.fechado::before{background:#e5594c}
 .atalhos{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0 6px}
-.regras{display:flex;gap:18px;font-size:14px;font-weight:600;line-height:1.3}.regras small{display:block;font-size:12px;font-weight:400;color:#a5a9b0}
+.regras{white-space:nowrap;display:flex;gap:18px;font-size:14px;font-weight:600;line-height:1.3}.regras small{display:block;font-size:12px;font-weight:400;color:#a5a9b0}
 .falar{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#1a7f4b;color:#fff;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 .falar svg{width:20px;height:20px;fill:currentColor;stroke:none}
 .barra{position:sticky;top:0;z-index:20;background:#fff;padding:10px 0 0;border-bottom:1px solid var(--linha)}
@@ -153,4 +159,5 @@ section{margin-bottom:34px}
 .lateral dd{margin:0;font-variant-numeric:tabular-nums}.lateral .hoje{background:var(--fundo);color:var(--tinta);font-weight:700}
 .lateral .hoje i{font-style:normal;font-size:12px;font-weight:500;color:var(--cinza);margin-left:4px}
 
-@media(min-width:760px){.faixa{grid-template-columns:44px 88px minmax(0,1fr) auto;padding:20px 14px 20px 8px;gap:18px}.marca{width:88px;height:88px}.topo h1{font-size:25px}.atalhos{grid-column:auto;margin:0;gap:28px}.regras{gap:28px}.kits{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto}.kit .cena{height:168px}.kit .arte{width:134px;height:146px}.ocasioes>h2,.movel>h2{font-size:24px}}
+@media(min-width:900px){.faixa{grid-template-columns:44px 88px minmax(0,1fr) auto;padding:20px 14px 20px 8px;gap:18px}.marca{width:88px;height:88px}.topo h1{font-size:28px;padding:10px 15px 7px}.atalhos{grid-column:auto;margin:0;gap:28px}.regras{gap:28px}}
+@media(min-width:760px){.kits{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto}.kit .cena{height:168px}.kit .arte{width:134px;height:146px}.ocasioes>h2,.movel>h2{font-size:24px}}
