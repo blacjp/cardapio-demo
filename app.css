@@ -1,7 +1,7 @@
 :root{--preto:#0b0b0c;--tinta:#17181b;--cinza:#5c616b;--linha:#e4e6ea;--fundo:#f5f5f3;--papel:#fff;--ouro:#f2b425;--ouro2:#ffcf4d;--verde:#0f7a3d;--verdeclaro:#e5f5eb;--erro:#b42318;--r:16px;--loja:#f5f5f3;--foto:#f0f0ed;--metal:#2b2f34;--claro:#f4f5f2;--apagado:#b3b8bd;--sombra:0 1px 2px #1018280f,0 6px 20px #1018280a}
 *{box-sizing:border-box;margin:0}
-@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291751) format('woff2');font-weight:600 900;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291751) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291829) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291829) format('woff2');font-weight:400 800;font-display:swap}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:142px;background:var(--loja)}
 body{font:16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--loja);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 body.preso{overflow:hidden}
@@ -189,3 +189,8 @@ section{margin-bottom:34px}
 
 @media(min-width:900px){.faixa{grid-template-columns:44px 88px minmax(0,1fr) auto;padding:20px 14px 20px 8px;gap:18px}.marca{width:88px;height:88px}.topo h1{font-size:28px;padding:10px 15px 7px}.atalhos{grid-column:auto;margin:0;gap:28px}.regras{gap:28px}}
 @media(min-width:760px){.kits{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto}.kit .cena{height:168px}.kit .arte{width:134px;height:146px}.ocasioes>h2,.movel>h2{font-size:24px}}
+/* App */
+.convite{display:flex;align-items:center;gap:12px;margin:0 0 22px;padding:10px 6px 10px 12px;background:#fff;border:1px solid var(--linha);border-radius:16px}.convite img{border-radius:11px;flex:none}.convite span{flex:1;min-width:0}.convite b{display:block}.convite small{display:block;color:var(--cinza);font-size:13.5px;line-height:1.3}.convite .tira{flex:none;width:44px;height:44px;margin-left:-6px;color:var(--cinza)}
+@media(min-width:760px){.convite{display:none}}@media(display-mode:standalone){.convite{display:none}}
+.passos{text-align:center}.passos img{border-radius:20px;margin:6px auto 14px;display:block}.passos ol{text-align:left;margin:16px 0 4px;padding:0;list-style:none;counter-reset:p}.passos li{counter-increment:p;display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--linha)}.passos li::before{content:counter(p);flex:none;width:26px;height:26px;border-radius:50%;background:var(--ouro);font-weight:700;font-size:14px;display:grid;place-items:center}
+.topo{padding-top:env(safe-area-inset-top)}

@@ -10,7 +10,7 @@ export class Falha extends Error { constructor(c, http) { super(c.mensagem || 'N
 // Demonstração estática: só lê o catálogo. Nenhum pedido ou dado digitado sai do aparelho.
 export async function api(caminho) {
   if (caminho !== '/api/cardapio') throw new Falha({ erro: 'demo', mensagem: 'Esta é uma demonstração: nenhum pedido foi enviado.' }, 400);
-  const r = await fetch('./cardapio.json?v=202612291751', { signal: AbortSignal.timeout(20000) });
+  const r = await fetch('./cardapio.json?v=202612291829', { signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Falha({}, r.status);
   return r.json();
 }
