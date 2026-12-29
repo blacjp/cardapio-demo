@@ -5,15 +5,17 @@
 <title>Distribuidora TBT · Peça sua bebida</title>
 <meta name="description" content="Cerveja, gelo, carvão e destilados com entrega em Uberlândia.">
 <meta name="theme-color" content="#0b0b0c"><meta name="robots" content="noindex">
-<link rel="icon" href="./logo.png"><link rel="preload" href="./rokkitt.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="./app.js"><link rel="modulepreload" href="./comum.js"><link rel="modulepreload" href="./arte.js"><link rel="modulepreload" href="./fotos.js"><link rel="modulepreload" href="./busca.js"><link rel="modulepreload" href="./icones.js"><link rel="preload" href="./cardapio.json" as="fetch" crossorigin><link rel="stylesheet" href="./app.css">
+<link rel="icon" href="./logo.png"><link rel="preload" href="./inter.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="./app.js"><link rel="modulepreload" href="./comum.js"><link rel="modulepreload" href="./arte.js"><link rel="modulepreload" href="./fotos.js"><link rel="modulepreload" href="./busca.js"><link rel="modulepreload" href="./icones.js"><link rel="preload" href="./cardapio.json" as="fetch" crossorigin><link rel="stylesheet" href="./app.css">
 </head>
 <body>
 <div id="defs"></div>
 <div id="rede" role="status" hidden>Sem internet. Sua sacola está salva neste aparelho.</div>
 <header class="topo">
   <div class="faixa">
+    <button class="menu" data-ir="#/informacoes" aria-label="Informações da loja" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <div class="marca"><img src="./logo.png" alt="" width="300" height="300"></div>
-    <div class="quem"><h1>Distribuidora TBT</h1><div id="situacao">Abrindo a adega…</div></div>
+    <div class="quem"><h1>Distribuidora TBT</h1><div id="situacao" class="estado">Carregando…</div></div>
+    <div class="atalhos" id="atalhos"></div>
   </div>
 </header>
 <div class="barra" id="barra">

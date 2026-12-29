@@ -113,8 +113,18 @@ function pintarRodape() {
   const n = unidades(), vivo = pedido && NOME_ETAPA[pedido.etapa], falta1 = perfil.tipo === 'retirada' ? 0 : C.loja.minimo - subtotal();
   $('#rodape').innerHTML = `${vivo ? `<button class="andamento" data-ir="#/pedido/${esc(pedido.token)}"><i class="pulsa"></i>${pedido.troca ? 'A loja precisa de uma resposta' : vivo}<u>Ver</u></button>` : ''}${n ? `<div class="termica"><div class="dentro" aria-hidden="true">${[...new Set(sacola.map((i) => produtoDe(i.v)))].slice(-6).map(arte).join('')}</div><button class="irsacola" data-ir="#/sacola"><span>${n} ${n === 1 ? 'item' : 'itens'}${falta1 > 0 ? ` · faltam ${reais(falta1)} para entregar` : ''}<b>${reais(subtotal())}</b></span><i>Ver sacola</i><u style="width:${Math.min(100, (subtotal() / C.loja.minimo) * 100)}%"></u></button></div>` : ''}`;
 }
+const ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413z"/></svg>';
+const linkZap = () => `https://wa.me/55${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo cardápio digital.')}`;
+// Dia (0 = segunda) e situação da loja pelo horário publicado, no fuso de Uberlândia
+function agoraNaLoja() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Sao_Paulo' }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const hoje = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday), h = C.loja.horarios, min = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3)), t = min(`${p.hour}:${p.minute}`);
+  const [, abre, fecha] = h[hoje], aberta = t >= min(abre) && t < (min(fecha) || 1440);
+  return { hoje, aberta, texto: aberta ? `Aberto até ${fecha}` : t < min(abre) ? `Fechado, abre às ${abre}` : `Fechado, abre amanhã às ${h[(hoje + 1) % 7][1]}` };
+}
 function pintarTopo() {
-  $('#situacao').innerHTML = C.loja.aberta ? `<span class="placa on">Aberta agora</span><p>Chega em uns <b>${C.loja.prazo} min</b><br>Pedido mínimo <b>${reais(C.loja.minimo)}</b></p>` : '<span class="placa off">Pedidos pausados</span><p>Monte a sacola e volte já.</p>';
+  const s = agoraNaLoja(), e = $('#situacao'); e.textContent = s.texto; e.classList.toggle('fechado', !s.aberta);
+  $('#atalhos').innerHTML = `<div class="regras"><span><small>Entrega</small>${C.loja.prazo} min</span><span><small>Pedido mínimo</small>${reais(C.loja.minimo)}</span></div><a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>`;
 }
 
 // O produto sai da prateleira e cai na caixa térmica
@@ -124,6 +134,14 @@ function voar(origem) {
   Object.assign(v.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` }); document.body.append(v);
   const x = t.left + 60 - r.left - r.width / 2, y = t.top - r.top - r.height / 2;
   v.animate([{ transform: 'none' }, { transform: `translate(${x * 0.45}px,${Math.min(y * 0.3, 0) - 60}px) scale(.85) rotate(-9deg)`, offset: 0.42 }, { transform: `translate(${x}px,${y}px) scale(.4) rotate(7deg)`, opacity: 0.9 }], { duration: 520, easing: 'cubic-bezier(.4,0,.5,1)' }).onfinish = () => { v.remove(); $('.termica')?.animate([{ transform: 'none' }, { transform: 'translateY(5px) scale(1.015)' }, { transform: 'none' }], { duration: 200 }); };
+}
+// Contato, endereço e horários (horários copiados do cardápio atual da loja)
+function folhaInformacoes() {
+  const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  folha(l.nome, `<img class="logo" src="./logo.png" alt="" width="300" height="300">
+    <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
+    <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
+    <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');
 }
 function folhaCategorias() {
   folha('Todas as categorias', `<div class="mapa">${C.secoes.map((s) => `<button data-sec-ir="${s.id}" style="${luz(s.id)}">${icone(s.id)}<span>${esc(s.nome)}</span></button>`).join('')}</div>`);
@@ -308,6 +326,7 @@ function rota() {
   let m;
   if ((m = h.match(/^#\/p\/([\w-]+)$/)) && porId.has(m[1])) { if (det?.p.id !== m[1] || $('#camada').hidden) { const p = porId.get(m[1]); det = { p, v: p.vars[0].id, q: 1, tipoGelo: null, sabores: [], obs: '' }; } return folhaProduto(); }
   if (h === '#/categorias') return folhaCategorias();
+  if (h === '#/informacoes') return folhaInformacoes();
   if (h === '#/sacola') return folhaSacola();
   if (h === '#/finalizar') return folhaFinalizar();
   if ((m = h.match(/^#\/pedido\/([\w-]{24})$/))) { if (pedido?.token === m[1]) return folhaPedido(); folha('Pedido', '<div class="vazio"><p>Buscando seu pedido…</p></div>', '', 'toda'); return acompanhar(m[1]); }
@@ -344,7 +363,7 @@ document.addEventListener('click', (ev) => {
   else if ('enviar' in d) enviarPedido();
   else if (d.troca) acaoPedido({ acao: 'troca', aceita: d.troca === '1' }, b);
   else if ('cancelar' in d) { if (d.certeza) acaoPedido({ acao: 'cancelar' }, b); else { d.certeza = 1; b.textContent = 'Toque de novo para cancelar'; } }
-  else if ('zap' in d) toast(`No sistema real, abre o WhatsApp da loja já citando o pedido ${pedido.n}.`);
+  else if ('zap' in d) window.open(linkZap(), '_blank', 'noopener');
   else if ('recarregar' in d) iniciar();
 });
 document.addEventListener('input', (ev) => {
@@ -376,7 +395,7 @@ document.addEventListener('keydown', (ev) => {
   if ($('#camada').hidden) return;
   if (ev.key === 'Escape') return voltar();
   if (ev.key !== 'Tab') return;
-  const f = $$('button:not([disabled]),input,select,textarea', $('#camada')); if (!f.length) return;
+  const f = $$('button:not([disabled]),a[href],input,select,textarea', $('#camada')); if (!f.length) return;
   if (ev.shiftKey && (document.activeElement === f[0] || document.activeElement === $('.folha'))) { ev.preventDefault(); f.at(-1).focus(); }
   else if (!ev.shiftKey && document.activeElement === f.at(-1)) { ev.preventDefault(); f[0].focus(); }
 });
