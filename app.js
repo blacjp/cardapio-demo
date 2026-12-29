@@ -1,8 +1,8 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291624';
-import { arte, DEFS } from './arte.js?v=202612291624';
-import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291624';
-import { criarBusca } from './busca.js?v=202612291624';
-import { icone, luz, RECORTES } from './icones.js?v=202612291624';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291628';
+import { arte, DEFS } from './arte.js?v=202612291628';
+import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291628';
+import { criarBusca } from './busca.js?v=202612291628';
+import { icone, luz, RECORTES } from './icones.js?v=202612291628';
 $('#defs').innerHTML = DEFS + RECORTES;
 
 // ---------- Estado ----------
@@ -53,7 +53,7 @@ function peCard(p) {
   if (falta.has(p.id)) return '<span class="preco">Em falta</span>';
   const v = p.vars[0], q = qtdDe(v.id);
   return q && !p.gelo
-    ? `<span class="preco">${reais(v.preco)}</span><div class="conta"><button data-menos="${v.id}" aria-label="Tirar um ${esc(p.nome)}">−</button><span>${q}</span><button data-mais="${esc(p.id)}" aria-label="Pôr mais um ${esc(p.nome)}">+</button></div>`
+    ? `<span class="preco">${reais(v.preco)}</span><div class="conta"><button data-menos="${v.id}" aria-label="Tirar um ${esc(p.nome)}">−</button><span>${q}</span><button data-mais="${esc(p.id)}" aria-label="Adicionar mais um ${esc(p.nome)}">+</button></div>`
     : `<button class="mais" data-mais="${esc(p.id)}" aria-label="Adicionar ${esc(p.nome)}, ${esc(v.rotulo)}, ${reais(v.preco)}"><span class="preco">${reais(v.preco)}</span><i${p.gelo ? ' class="escolher"' : ''}>${p.gelo ? 'Escolher' : '+'}</i></button>`;
 }
 // "Whisky Red Label 1L" vira "Whisky 1L": a marca já está no nome do combo
@@ -82,7 +82,7 @@ function pintarCasa() {
   $('#chips').hidden = false;
   const repetir = ultimo?.itens?.filter((i) => porVar.has(i.v)) || [];
   $('#casa').innerHTML = `${repetir.length ? `<button class="de-novo" data-repetir><span><b>Pedir de novo</b><small>${esc(repetir.map((i) => `${i.q}x ${produtoDe(i.v).nome}`).join(', '))}</small></span><i class="pri sm" style="font-style:normal">Repetir</i></button>` : ''}
-    <section class="ocasioes"><h2>Destaques da semana</h2><div class="kits">${C.kits.map((k) => `<article class="kit" data-ocasiao="${esc(k.id)}"><div class="cena">${k.vars.map((v) => arte(produtoDe(v))).join('')}</div><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><footer><b>${reais(k.vars.reduce((s, v) => s + precoDe(v), 0))}</b><button class="pri sm" data-kit="${k.id}">Pôr na sacola</button></footer></article>`).join('')}</div></section>
+    <section class="ocasioes"><h2>Destaques da semana</h2><div class="kits">${C.kits.map((k) => `<article class="kit" data-ocasiao="${esc(k.id)}"><div class="cena">${k.vars.map((v) => arte(produtoDe(v))).join('')}</div><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><footer><b>${reais(k.vars.reduce((s, v) => s + precoDe(v), 0))}</b><button class="pri sm" data-kit="${k.id}">Adicionar à sacola</button></footer></article>`).join('')}</div></section>
     ${C.secoes.map((s) => `<section class="movel" id="s-${s.id}" data-sec="${s.id}" style="${luz(s.id)}"><h2>${icone(s.id)}<span>${esc(s.nome)}</span></h2>${s.id === 'litrinho' ? '<p class="nota">O preço é só do líquido. Tenha os cascos vazios para trocar.</p>' : ''}<div class="grade">${C.produtos.filter((p) => p.sec === s.id).map(card).join('')}</div></section>`).join('')}
     <p class="fim-pagina">Protótipo de demonstração. Fotos e ilustrações de demonstração, taxas e prazos fictícios.<br>Venda de bebida alcoólica proibida para menores de 18 anos.</p>`;
   observar();
@@ -141,7 +141,7 @@ function voar(origem) {
 // Contato, endereço e horários (horários copiados do cardápio atual da loja)
 function folhaInformacoes() {
   const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291624" alt="" width="300" height="300">
+  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291628" alt="" width="300" height="300">
     <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
     <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
     <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');
