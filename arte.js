@@ -1,5 +1,5 @@
 // Ilustrações provisórias das embalagens (até a loja mandar as fotos). Formato por tipo, cor por marca/sabor.
-import { FOTOS, DEITADA, COMBOS } from './fotos.js?v=202612291616';
+import { FOTOS, DEITADA, COMBOS } from './fotos.js?v=202612291624';
 const CORES = [
   [/heineken|sprite|mineiro|guaran|lim[aã]o|kiwi|ma[cç][aã] verde|uva verde|hortel|menta|invictus tradicional/i, '#15803d'], [/stella|crystal|corona|coronita/i, '#e8e4d8'], [/budweiser|brahma|coca-cola(?!.*zero)|red label|campari|dreher|morango|cereja|melancia|frutas vermelhas|red mix|kit kat|doritos|snickers|bacon/i, '#c81e2b'],
   [/skol|cheetos|fandangos|banan|maracuj|frutas amarelas|abacaxi|mel\b|gold|yellow|velho/i, '#eab308'], [/antarctica|petra|pepsi|red bull|ruffles|lays|azul|blueberry|zap|absolut|smirnoff|orloff|askov/i, '#1d4ed8'],
@@ -69,12 +69,10 @@ if (typeof document !== 'undefined') {
 const imagem = (p, id, x, y, w, h, alinha) => { comFoto.set(p.id, p); return `<image data-foto="${p.id}" ${pedidas.has(`./fotos/${id}.webp`) ? 'href' : 'data-src'}="./fotos/${id}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${alinha}"/>`; };
 export function arte(p) {
   const sombra = '<ellipse cx="60" cy="108" rx="26" ry="3.500" fill="#0f172a" fill-opacity=".16"/>';
-  if (COMBOS[p.id] && !semFoto.has(p.id)) return `<svg class="arte" viewBox="0 0 120 116" aria-hidden="true">${sombra}<g transform="translate(38 42) scale(.62)">${peca('gelo', '#7cc4e8', '')}</g>${imagem(p, COMBOS[p.id], 10, 4, 74, 105, 'xMidYMax meet')}</svg>`;
+  if (COMBOS[p.id] && !semFoto.has(p.id)) return `<svg class="arte" viewBox="0 0 120 116" aria-hidden="true">${sombra}${imagem(p, COMBOS[p.id], 8, 4, 104, 105, 'xMidYMax meet')}</svg>`;
   if (FOTOS.has(p.id) && !semFoto.has(p.id)) return `<svg class="arte" viewBox="0 0 120 116" aria-hidden="true">${DEITADA.has(p.id) ? sombra + imagem(p, p.id, 6, 16, 108, 92, 'xMidYMax meet') : sombra + (p.sec === 'lata' ? imagem(p, p.id, 8, 21, 104, 88, 'xMidYMax meet') : imagem(p, p.id, 8, 4, 104, 105, 'xMidYMax meet'))}</svg>`;
   const c = cor(p.nome), f = forma(p), r = curto(p.nome);
-  const dentro = f === 'combo'
-    ? `<g transform="translate(-20 0)">${peca('garrafa', c, r)}</g><g transform="translate(46 32) scale(.68)">${peca('pet', '#1f2937', 'ENERG.')}</g><g transform="translate(16 60) scale(.42)">${peca('gelo', c, '')}</g>`
-    : peca(f, c, r);
+  const dentro = peca(f === 'combo' ? 'garrafa' : f, c, r);
   return `<svg class="arte" viewBox="0 0 120 116" aria-hidden="true" style="--tom:${c}"><ellipse cx="60" cy="107" rx="30" ry="4" fill="#0f172a" fill-opacity=".14"/>${dentro}</svg>`;
 }
 export const DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="a-cil"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".2" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs></svg>';

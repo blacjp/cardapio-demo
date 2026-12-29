@@ -1,8 +1,8 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291616';
-import { arte, DEFS } from './arte.js?v=202612291616';
-import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291616';
-import { criarBusca } from './busca.js?v=202612291616';
-import { icone, luz, RECORTES } from './icones.js?v=202612291616';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291624';
+import { arte, DEFS } from './arte.js?v=202612291624';
+import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291624';
+import { criarBusca } from './busca.js?v=202612291624';
+import { icone, luz, RECORTES } from './icones.js?v=202612291624';
 $('#defs').innerHTML = DEFS + RECORTES;
 
 // ---------- Estado ----------
@@ -54,12 +54,15 @@ function peCard(p) {
   const v = p.vars[0], q = qtdDe(v.id);
   return q && !p.gelo
     ? `<span class="preco">${reais(v.preco)}</span><div class="conta"><button data-menos="${v.id}" aria-label="Tirar um ${esc(p.nome)}">−</button><span>${q}</span><button data-mais="${esc(p.id)}" aria-label="Pôr mais um ${esc(p.nome)}">+</button></div>`
-    : `<button class="mais" data-mais="${esc(p.id)}" aria-label="Adicionar ${esc(p.nome)}, ${esc(v.rotulo)}, ${reais(v.preco)}"><span class="preco">${reais(v.preco)}</span><i>+</i></button>`;
+    : `<button class="mais" data-mais="${esc(p.id)}" aria-label="Adicionar ${esc(p.nome)}, ${esc(v.rotulo)}, ${reais(v.preco)}"><span class="preco">${reais(v.preco)}</span><i${p.gelo ? ' class="escolher"' : ''}>${p.gelo ? 'Escolher' : '+'}</i></button>`;
 }
+// "Whisky Red Label 1L" vira "Whisky 1L": a marca já está no nome do combo
+const vemNoCombo = (p) => [p.itens[0].replace(/^(\S+) .* (\S+)$/, '$1 $2'), ...p.itens.slice(1), 'Gelo 2kg ou 3 de sabor'];
+const semLista = (p) => COMBOS[p.id] && !p.itens; // a loja não informou o que acompanha
 function card(p) {
   const e = economia(p);
-  const linha = e ? `${p.vars[0].rotulo} · ${e.pack.rotulo.toLowerCase()} ${reais(e.pack.preco)}` : p.vars.length > 1 ? p.vars.map((v) => v.rotulo).join(' · ') : [p.vars[0].rotulo === 'Unidade' ? '' : p.vars[0].rotulo, p.obs].filter(Boolean).join(' · ') || 'Unidade';
-  return `<article class="card${falta.has(p.id) ? ' esgotado' : ''}" data-id="${esc(p.id)}" style="${luz(p.sec)}"><button class="abre" data-abrir="${esc(p.id)}"><span class="tela">${arte(p)}${p.casco ? '<span class="selo casco">Troca de casco</span>' : e ? `<span class="selo">Pack poupa ${reais(e.poupa).replace(',00', '')}</span>` : ''}</span><span class="rot"><b>${esc(p.nome)}</b><small>${esc(linha)}</small></span></button><div class="pe">${peCard(p)}</div></article>`;
+  const linha = p.itens ? '+ energético e gelo' : semLista(p) ? `${p.vars[0].rotulo} · consulte os itens` : e ? `${p.vars[0].rotulo} · ${e.pack.rotulo.toLowerCase()} ${reais(e.pack.preco)}` : p.vars.length > 1 ? p.vars.map((v) => v.rotulo).join(' · ') : [p.vars[0].rotulo === 'Unidade' ? '' : p.vars[0].rotulo, p.obs].filter(Boolean).join(' · ') || 'Unidade';
+  return `<article class="card${falta.has(p.id) ? ' esgotado' : ''}" data-id="${esc(p.id)}" style="${luz(p.sec)}"><button class="abre" data-abrir="${esc(p.id)}"><span class="tela">${arte(p)}${p.casco ? '<span class="selo casco">Troca de casco</span>' : e ? `<span class="selo">Pack poupa ${reais(e.poupa).replace(',00', '')}</span>` : ''}</span><span class="rot"><b>${esc(p.nome)}</b><small>${esc(linha)}</small>${p.itens ? `<span class="vem">${vemNoCombo(p).map((x) => `<span>${esc(x)}</span>`).join('')}</span>` : ''}</span></button><div class="pe">${peCard(p)}</div></article>`;
 }
 function atualizarCards() {
   if (!C) return;
@@ -138,7 +141,7 @@ function voar(origem) {
 // Contato, endereço e horários (horários copiados do cardápio atual da loja)
 function folhaInformacoes() {
   const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291616" alt="" width="300" height="300">
+  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291624" alt="" width="300" height="300">
     <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
     <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
     <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');
@@ -168,10 +171,10 @@ function folhaProduto() {
   const { p } = det, v = p.vars.find((x) => x.id === det.v), e = economia(p), fora = falta.has(p.id);
   const incompleto = (p.gelo && !(det.tipoGelo === '2kg' || det.sabores.length === 3)) || (p.casco && !cascosOk);
   const pede = p.gelo && incompleto ? (det.tipoGelo === 'sabor' ? `Escolha mais ${3 - det.sabores.length}` : 'Escolha o gelo') : 'Confirme os cascos';
-  folha(p.nome, `<div class="dest" style="${luz(p.sec)}">${arte(p)}${(ILUSTRATIVA.has(p.id) || COMBOS[p.id]) ? '<small>Foto ilustrativa. Vale o que está na descrição.</small>' : ''}</div>
-    ${p.itens ? `<div class="bloco"><h3>O que vem no combo</h3>${p.itens.map((i) => `<p>${esc(i)}</p>`).join('')}<p>Gelo à sua escolha</p></div>` : ''}
+  folha(p.nome, `<div class="dest" style="${luz(p.sec)}">${arte(p)}${(ILUSTRATIVA.has(p.id) || COMBOS[p.id]) ? `<small>${p.itens ? 'A foto mostra só a garrafa. Veja abaixo tudo o que vem.' : 'Foto ilustrativa. Vale o que está na descrição.'}</small>` : ''}</div>
+    ${p.itens ? `<div class="bloco"><h3>O que vem no combo</h3><ul class="vem">${[...p.itens, 'Gelo à sua escolha: 2kg em cubos ou 3 de sabor'].map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>` : semLista(p) ? '<div class="bloco"><h3>O que vem no combo</h3><p>A lista ainda não foi informada pela loja. Consulte pelo WhatsApp antes de pedir.</p></div>' : ''}
     ${p.vars.length > 1 ? `<div class="bloco"><h3>Como você quer?</h3>${p.vars.map((x) => `<label class="opc"><input type="radio" name="v" value="${x.id}"${x.id === det.v ? ' checked' : ''}><span>${esc(x.rotulo)}${e?.pack === x ? `<small><em>Sai a ${reais(e.cada)} cada</em></small>` : ''}</span><b>${reais(x.preco)}</b></label>`).join('')}</div>` : `<div class="bloco"><b class="preco">${reais(v.preco)}</b> <span style="color:var(--cinza)">${esc([p.gelo ? '' : v.rotulo, p.obs].filter(Boolean).join(' · '))}</span></div>`}
-    ${p.gelo ? `<div class="bloco"><h3>Qual gelo?</h3><label class="opc"><input type="radio" name="g" value="2kg"${det.tipoGelo === '2kg' ? ' checked' : ''}><span>Gelo em cubos 2kg</span></label><label class="opc"><input type="radio" name="g" value="sabor"${det.tipoGelo === 'sabor' ? ' checked' : ''}><span>3 gelos de sabor<small>Pode repetir</small></span></label>
+    ${p.gelo ? `<div class="bloco"><h3>Escolha o gelo, já incluso</h3><label class="opc"><input type="radio" name="g" value="2kg"${det.tipoGelo === '2kg' ? ' checked' : ''}><span>Gelo em cubos 2kg</span></label><label class="opc"><input type="radio" name="g" value="sabor"${det.tipoGelo === 'sabor' ? ' checked' : ''}><span>3 gelos de sabor<small>Pode repetir o sabor</small></span></label>
       ${det.tipoGelo === 'sabor' ? `<div class="sabores">${C.sabores.map((s, i) => { const n = det.sabores.filter((x) => x === s).length; return `<button data-sabor="${i}" class="${n ? 'sel' : ''}" aria-label="${esc(s)}, ${n} escolhidos">${esc(s)}${n ? ` · ${n}` : ''}</button>`; }).join('')}</div><p class="aviso">${det.sabores.length} de 3 escolhidos${det.sabores.length ? ' <button class="txt" data-limpar>Limpar</button>' : ''}</p>` : ''}</div>` : ''}
     ${p.casco ? `<div class="bloco"><h3>Troca de casco</h3><p>O preço é só do líquido. O entregador recolhe os cascos vazios.</p><label class="opc"><input type="checkbox" id="casco"${cascosOk ? ' checked' : ''}><span>Tenho os cascos vazios para trocar</span></label></div>` : ''}
     ${fora ? '' : `<label class="campo">Alguma observação?<textarea id="obs" maxlength="140" placeholder="Ex.: se não tiver gelada, me avise">${esc(det.obs)}</textarea></label>`}`,
