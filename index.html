@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Distribuidora TBT · Peça sua bebida</title>
+<meta name="description" content="Cerveja, gelo, carvão e destilados com entrega em Uberlândia.">
+<meta name="theme-color" content="#0b0b0c"><meta name="robots" content="noindex">
+<link rel="icon" href="./logo.png"><link rel="preload" href="./rokkitt.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="./app.css">
+</head>
+<body>
+<div id="defs"></div>
+<div id="rede" role="status" hidden>Sem internet. Sua sacola está salva neste aparelho.</div>
+<header class="topo">
+  <div class="faixa">
+    <div class="marca"><img src="./logo.png" alt="" width="300" height="300"></div>
+    <div class="quem"><h1>Distribuidora TBT</h1><div id="situacao">Abrindo a adega…</div></div>
+  </div>
+</header>
+<div class="barra" id="barra">
+  <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m20 20-4.5-4.5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/></svg>
+    <input id="q" type="search" placeholder="Busque Heineken, gelo, carvão…" aria-label="Buscar produtos" autocomplete="off" enterkeyhint="search"></div>
+  <nav id="chips" aria-label="Categorias"></nav>
+</div>
+<main id="casa"><div class="esqueleto" aria-label="Carregando o cardápio"><i></i><i></i><i></i><i></i><i></i><i></i></div></main>
+<div id="rodape"></div>
+<div id="camada" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
