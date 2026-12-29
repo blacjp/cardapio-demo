@@ -59,7 +59,14 @@ function peca(f, c, rotulo) {
 const comFoto = new Map(), semFoto = new Set();
 // Se a foto não carregar, o desenho volta para o lugar.
 if (typeof document !== 'undefined') document.addEventListener('error', (e) => { const id = e.target?.dataset?.foto; if (id && comFoto.has(id)) { semFoto.add(id); e.target.closest('svg').outerHTML = arte(comFoto.get(id)); } }, true);
-const imagem = (p, id, x, y, w, h, alinha) => { comFoto.set(p.id, p); return `<image data-foto="${p.id}" href="./fotos/${id}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${alinha}"/>`; };
+// Fotos dos cards só baixam perto da tela; as já pedidas entram direto.
+const pedidas = new Set();
+const mostrar = (i) => { const s = i.dataset.src; pedidas.add(s); i.removeAttribute('data-src'); i.setAttribute('href', s); };
+if (typeof document !== 'undefined') {
+  const perto = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { perto.unobserve(e.target); e.target.querySelectorAll('image[data-src]').forEach(mostrar); } }, { rootMargin: '700px 0px' });
+  new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) for (const i of n.querySelectorAll('image[data-src]')) { const c = i.closest('.card'); if (c) perto.observe(c); else mostrar(i); } }).observe(document.documentElement, { childList: true, subtree: true });
+}
+const imagem = (p, id, x, y, w, h, alinha) => { comFoto.set(p.id, p); return `<image data-foto="${p.id}" ${pedidas.has(`./fotos/${id}.webp`) ? 'href' : 'data-src'}="./fotos/${id}.webp" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${alinha}"/>`; };
 export function arte(p) {
   const sombra = '<ellipse cx="60" cy="108" rx="26" ry="3.500" fill="#0f172a" fill-opacity=".16"/>';
   if (COMBOS[p.id] && !semFoto.has(p.id)) return `<svg class="arte" viewBox="0 0 120 116" aria-hidden="true">${sombra}<g transform="translate(38 42) scale(.62)">${peca('gelo', '#7cc4e8', '')}</g>${imagem(p, COMBOS[p.id], 10, 4, 74, 105, 'xMidYMax meet')}</svg>`;
