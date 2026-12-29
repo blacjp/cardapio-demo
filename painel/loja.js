@@ -1,7 +1,7 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=20261229183500';
-import { arte, DEFS } from './arte.js?v=20261229183500';
-import { criarBusca } from './busca.js?v=20261229183500';
-import { noApp, iphone, instalar, PASSOS } from './instalar.js?v=20261229183500';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=20261229185153';
+import { arte, DEFS } from './arte.js?v=20261229185153';
+import { criarBusca } from './busca.js?v=20261229185153';
+import { noApp, iphone, instalar, PASSOS } from './instalar.js?v=20261229185153';
 $('#defs').innerHTML = DEFS;
 const COLUNAS = [['novo', 'Novos', ['novo'], 'Nenhum pedido esperando. O som avisa quando chegar.'], ['confirmado', 'Separando', ['confirmado'], 'Nada para separar agora.'], ['saiu', 'Na rua ou no balcão', ['saiu', 'pronto'], 'Ninguém na rua.'], ['fim', 'Concluídos', ['concluido', 'cancelado'], 'Os pedidos do turno terminam aqui.']];
 const PAG = { dinheiro: 'Dinheiro', pix: 'Pix', credito: 'Cartão de crédito', debito: 'Cartão de débito' };
@@ -153,7 +153,7 @@ if (new URLSearchParams(location.search).get('imprimir') === '1') { autoImprime 
 pintarImpressao();
 const CERTO = { confirmar: 'Confirmado. O cliente já viu.', despachar: 'Pronto! O cliente foi avisado na tela.', concluir: 'Pedido concluído.' };
 document.addEventListener('click', async (ev) => {
-  { const m = $('#acoes'), abrir = !!ev.target.closest('#mais') && !m.classList.contains('ver'); m.classList.toggle('ver', abrir); $('#mais').setAttribute('aria-expanded', abrir); }
+  { const m = $('#acoes'), abrir = !!ev.target.closest('#instalar2') || (!!ev.target.closest('#mais') && !m.classList.contains('ver')); m.classList.toggle('ver', abrir); $('#mais').setAttribute('aria-expanded', abrir); }
   if (ev.target.id === 'camada') { g = null; return pintarGaveta(); }
   const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
   if (d.n) { g = { n: Number(d.n), prazo: C.loja.prazo, q: '' }; pintarGaveta(); if (!p0().visto) agir({ acao: 'ver' }); }
@@ -241,8 +241,10 @@ $('#inicio form').addEventListener('submit', async (ev) => {
 });
 const sairDaqui = async () => { try { await api('/api/loja/sair', {}); } catch { toast('Sem conexão: você continua dentro.', 'ruim'); return; } location.reload(); };
 $('#outro').addEventListener('click', sairDaqui);
-$('#instalar').hidden = noApp();
-$('#instalar').addEventListener('click', async () => { if (await instalar()) return; $('#passos').innerHTML = PASSOS().map((x) => `<li>${x}</li>`).join(''); $('#passos').hidden = false; });
+for (const [botao, lista] of [['#instalar', '#passos'], ['#instalar2', '#passos2']]) {
+  $(botao).hidden = noApp();
+  $(botao).addEventListener('click', async () => { if (await instalar()) return; $(lista).innerHTML = PASSOS().map((x) => `<li>${x}</li>`).join(''); $(lista).hidden = false; });
+}
 document.addEventListener('visibilitychange', () => { if (!document.hidden && eu) { navigator.wakeLock?.request('screen').catch(() => {}); buscarTudo(); } });
 setInterval(() => { if (!document.hidden) pintar(); }, 20_000);
 try { const s = await api('/api/loja/eu'); telaEntrada(s); await ligar(s); } catch { telaEntrada(null); }

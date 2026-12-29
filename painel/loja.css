@@ -88,5 +88,6 @@ h1,h2,h3{line-height:1.2;letter-spacing:-.02em}b{font-weight:650}
 .gav{width:100%}.gav footer .leve{min-height:46px}
 }
 @media(min-width:701px){#abas .i{display:none}}
+#passos2{margin:0 12px 10px;padding:0 0 0 20px;color:var(--cinza);font-size:14px}#passos2 li{margin-top:6px}@media(min-width:701px){#instalar2,#passos2{display:none}}
 
 .demo{background:#17181b;color:#fff;text-align:center;font-size:13px;padding:7px}
