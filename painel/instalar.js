@@ -17,7 +17,7 @@ export const PASSOS = () => (iphone()
   ? ['Abra esta página no Safari.', 'Toque no botão Compartilhar, o quadrado com a seta para cima.', 'Escolha “Adicionar à Tela de Início” e confirme.']
   : ['Abra esta página no Chrome.', 'Toque nos três pontinhos, no canto de cima.', 'Escolha “Instalar app” ou “Adicionar à tela inicial”.']);
 if ('serviceWorker' in navigator && isSecureContext) {
-  navigator.serviceWorker.register('./sw.js').then(() => navigator.serviceWorker.ready).then((r) => {
+  navigator.serviceWorker.register('./sw.js', { scope: location.pathname }).then(() => navigator.serviceWorker.ready).then((r) => {
     const mandar = () => r.active?.postMessage({ guardar: [location.href, ...performance.getEntriesByType('resource').map((x) => x.name)] });
     if (document.readyState === 'complete') setTimeout(mandar, 1500); else addEventListener('load', () => setTimeout(mandar, 1500));
   }).catch((e) => console.warn('App sem modo offline:', e.message));

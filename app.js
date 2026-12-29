@@ -1,9 +1,8 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291829';
-import { arte, DEFS } from './arte.js?v=202612291829';
-import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291829';
-import { criarBusca } from './busca.js?v=202612291829';
-import { icone, luz, RECORTES } from './icones.js?v=202612291829';
-import { noApp, instalar, quandoMudar, PASSOS } from './instalar.js?v=202612291829';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291835';
+import { arte, DEFS } from './arte.js?v=202612291835';
+import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291835';
+import { criarBusca } from './busca.js?v=202612291835';
+import { icone, luz, RECORTES } from './icones.js?v=202612291835';
 $('#defs').innerHTML = DEFS + RECORTES;
 
 // ---------- Estado ----------
@@ -77,17 +76,13 @@ function atualizarCards() {
     }
   }
 }
-// Convite do app: só no celular, só fora do app, e some por 30 dias se a pessoa fechar
-const convite = () => (noApp() || ler('semapp', 0) > Date.now() ? '' : `<aside class="convite"><img src="./icone-192.png" alt="" width="46" height="46"><span><b>App da TBT</b><small>Peça direto da tela do celular</small></span><button class="pri sm" data-app>Instalar</button><button class="tira" data-semapp aria-label="Fechar convite">✕</button></aside>`);
-quandoMudar(() => { if (noApp()) $('.convite')?.remove(); });
-const folhaApp = () => folha('Instalar o app', `<div class="bloco passos"><img src="./icone-192.png" alt="" width="84" height="84"><h3>App da TBT na tela do celular</h3><ol>${PASSOS().map((x) => `<li>${x}</li>`).join('')}</ol></div>`);
 function pintarCasa() {
   const q = $('#q').value.trim();
   if (q) return pintarBusca(q);
   $('#chips').hidden = false;
   const repetir = ultimo?.itens?.filter((i) => porVar.has(i.v)) || [];
   $('#casa').innerHTML = `${repetir.length ? `<button class="de-novo" data-repetir><span><b>Pedir de novo</b><small>${esc(repetir.map((i) => `${i.q}x ${produtoDe(i.v).nome}`).join(', '))}</small></span><i class="pri sm" style="font-style:normal">Repetir</i></button>` : ''}
-    ${convite()}<section class="ocasioes"><h2>Destaques da semana</h2><div class="kits">${C.kits.map((k) => `<article class="kit" data-ocasiao="${esc(k.id)}"><div class="cena">${k.vars.map((v) => arte(produtoDe(v))).join('')}</div><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><footer><b>${reais(k.vars.reduce((s, v) => s + precoDe(v), 0))}</b><button class="pri sm" data-kit="${k.id}">Adicionar à sacola</button></footer></article>`).join('')}</div></section>
+    <section class="ocasioes"><h2>Destaques da semana</h2><div class="kits">${C.kits.map((k) => `<article class="kit" data-ocasiao="${esc(k.id)}"><div class="cena">${k.vars.map((v) => arte(produtoDe(v))).join('')}</div><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><footer><b>${reais(k.vars.reduce((s, v) => s + precoDe(v), 0))}</b><button class="pri sm" data-kit="${k.id}">Adicionar à sacola</button></footer></article>`).join('')}</div></section>
     ${C.secoes.map((s) => `<section class="movel" id="s-${s.id}" data-sec="${s.id}" style="${luz(s.id)}"><h2>${icone(s.id)}<span>${esc(s.nome)}</span></h2>${s.id === 'litrinho' ? '<p class="nota">O preço é só do líquido. Tenha os cascos vazios para trocar.</p>' : ''}<div class="grade">${C.produtos.filter((p) => p.sec === s.id).map(card).join('')}</div></section>`).join('')}
     <p class="fim-pagina">Protótipo de demonstração. Fotos e ilustrações de demonstração, prazo de entrega ilustrativo.<br>Venda de bebida alcoólica proibida para menores de 18 anos.</p>`;
   observar();
@@ -146,9 +141,8 @@ function voar(origem) {
 // Contato, endereço e horários (horários copiados do cardápio atual da loja)
 function folhaInformacoes() {
   const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291829" alt="" width="300" height="300">
+  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291835" alt="" width="300" height="300">
     <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
-    ${noApp() ? '' : '<button class="sec cheio" style="margin-top:10px" data-app>Instalar o app</button>'}
     <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
     <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');
 }
@@ -334,7 +328,6 @@ function rota() {
   let m;
   if ((m = h.match(/^#\/p\/([\w-]+)$/)) && porId.has(m[1])) { if (det?.p.id !== m[1] || $('#camada').hidden) { const p = porId.get(m[1]); det = { p, v: p.vars[0].id, q: 1, tipoGelo: null, sabores: [], obs: '' }; } return folhaProduto(); }
   if (h === '#/categorias') return folhaCategorias();
-  if (h === '#/app') return folhaApp();
   if (h === '#/informacoes') return folhaInformacoes();
   if (h === '#/sacola') return folhaSacola();
   if (h === '#/finalizar') return folhaFinalizar();
@@ -357,8 +350,6 @@ document.addEventListener('click', (ev) => {
   else if (d.chip) { travaChip = Date.now() + 900; marcarChip(d.chip); $(`#s-${d.chip}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }
   else if (d.secIr) { const s = d.secIr; voltar(); setTimeout(() => { travaChip = Date.now() + 900; marcarChip(s); $(`#s-${s}`)?.scrollIntoView(); }, 60); }
   else if (d.kit) { const vs = C.kits.find((k) => k.id === d.kit).vars, ok = vs.filter((v) => !falta.has(produtoDe(v).id)); ok.forEach((v) => por({ v, q: 1 })); toast(ok.length === vs.length ? 'Kit na sacola' : 'Um item do kit está em falta. O resto foi para a sacola.'); }
-  else if ('app' in d) instalar().then((abriu) => { if (!abriu) ir('#/app'); });
-  else if ('semapp' in d) { guardar('semapp', Date.now() + 30 * 86_400_000); $('.convite')?.remove(); }
   else if ('repetir' in d) repetir();
   else if (d.ir) ir(d.ir);
   else if ('fechar' in d) voltar();
