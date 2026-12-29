@@ -1,7 +1,7 @@
 :root{--preto:#0b0b0c;--tinta:#17181b;--cinza:#5c616b;--linha:#e4e6ea;--fundo:#f5f5f3;--papel:#fff;--ouro:#f2b425;--ouro2:#ffcf4d;--verde:#0f7a3d;--verdeclaro:#e5f5eb;--erro:#b42318;--r:16px;--loja:#f5f5f3;--foto:#f0f0ed;--metal:#2b2f34;--claro:#f4f5f2;--apagado:#b3b8bd;--sombra:0 1px 2px #1018280f,0 6px 20px #1018280a}
 *{box-sizing:border-box;margin:0}
-@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291704) format('woff2');font-weight:600 900;font-display:swap}
-@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291704) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Rokkitt;src:url(./rokkitt.woff2?v=202612291749) format('woff2');font-weight:600 900;font-display:swap}
+@font-face{font-family:Inter;src:url(./inter.woff2?v=202612291749) format('woff2');font-weight:400 800;font-display:swap}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:142px;background:var(--loja)}
 body{font:16px/1.45 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--loja);padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 body.preso{overflow:hidden}

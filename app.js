@@ -1,8 +1,8 @@
-import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291704';
-import { arte, DEFS } from './arte.js?v=202612291704';
-import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291704';
-import { criarBusca } from './busca.js?v=202612291704';
-import { icone, luz, RECORTES } from './icones.js?v=202612291704';
+import { $, $$, esc, reais, hora, fone, api, aoVivo, toast, Falha } from './comum.js?v=202612291749';
+import { arte, DEFS } from './arte.js?v=202612291749';
+import { ILUSTRATIVA, COMBOS } from './fotos.js?v=202612291749';
+import { criarBusca } from './busca.js?v=202612291749';
+import { icone, luz, RECORTES } from './icones.js?v=202612291749';
 $('#defs').innerHTML = DEFS + RECORTES;
 
 // ---------- Estado ----------
@@ -114,7 +114,7 @@ const NOME_ETAPA = { novo: 'Aguardando a loja confirmar', confirmado: 'Separando
 function pintarRodape() {
   if (!C) return;
   const n = unidades(), vivo = pedido && NOME_ETAPA[pedido.etapa], falta1 = perfil.tipo === 'retirada' ? 0 : C.loja.minimo - subtotal();
-  $('#rodape').innerHTML = `${vivo ? `<button class="andamento" data-ir="#/pedido/${esc(pedido.token)}"><i class="pulsa"></i>${pedido.troca ? 'A loja precisa de uma resposta' : vivo}<u>Ver</u></button>` : ''}${n ? `<div class="termica"><div class="dentro" aria-hidden="true">${[...new Set(sacola.map((i) => produtoDe(i.v)))].slice(-6).map(arte).join('')}</div><button class="irsacola" data-ir="#/sacola"><span>${n} ${n === 1 ? 'item' : 'itens'}${falta1 > 0 ? ` · faltam ${reais(falta1)} para entregar` : ''}<b>${reais(subtotal())}</b></span><i>Ver sacola</i><u style="width:${Math.min(100, (subtotal() / C.loja.minimo) * 100)}%"></u></button></div>` : ''}`;
+  $('#rodape').innerHTML = `${vivo ? `<button class="andamento" data-ir="#/pedido/${esc(pedido.token)}"><i class="pulsa"></i>${pedido.troca ? 'A loja precisa de uma resposta' : vivo}<u>Ver</u></button>` : ''}${n ? `<div class="termica"><div class="dentro" aria-hidden="true">${[...new Set(sacola.map((i) => produtoDe(i.v)))].slice(-6).map(arte).join('')}</div><button class="irsacola" data-ir="#/sacola"><span>${n} ${n === 1 ? 'item' : 'itens'}${falta1 > 0 ? ` · faltam ${reais(falta1)} para entregar` : ''}<b>${reais(subtotal())}</b></span><i>Ver sacola</i>${falta1 > 0 ? `<u style="width:${Math.min(100, (subtotal() / C.loja.minimo) * 100)}%"></u>` : ''}</button></div>` : ''}`;
 }
 const ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413z"/></svg>';
 const linkZap = () => `https://wa.me/55${C.loja.whatsapp}?text=${encodeURIComponent('Olá! Vim pelo cardápio digital.')}`;
@@ -127,7 +127,7 @@ function agoraNaLoja() {
 }
 function pintarTopo() {
   const s = agoraNaLoja(), e = $('#situacao'); e.textContent = s.texto; e.classList.toggle('fechado', !s.aberta);
-  $('#atalhos').innerHTML = `<div class="regras"><span><small>Entrega</small>${C.loja.prazo} min</span><span><small>Pedido mínimo</small>${reais(C.loja.minimo)}</span></div><a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}<span><span class="longo">Falar no </span>WhatsApp</span></a>`;
+  $('#atalhos').innerHTML = `<div class="regras"><span><small>Entrega</small>${C.loja.prazo} min</span><span><small>${C.loja.minimo ? 'Pedido mínimo' : 'Pagamento'}</small>${C.loja.minimo ? reais(C.loja.minimo) : 'Na entrega'}</span></div><a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}<span><span class="longo">Falar no </span>WhatsApp</span></a>`;
 }
 
 // O produto sai da prateleira e cai na caixa térmica
@@ -141,7 +141,7 @@ function voar(origem) {
 // Contato, endereço e horários (horários copiados do cardápio atual da loja)
 function folhaInformacoes() {
   const l = C.loja, { hoje } = agoraNaLoja(), traco = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291704" alt="" width="300" height="300">
+  folha(l.nome, `<img class="logo" src="./logo.png?v=202612291749" alt="" width="300" height="300">
     <a class="falar" href="${linkZap()}" target="_blank" rel="noopener noreferrer">${ZAP}Falar no WhatsApp</a>
     <section><h3>${traco('M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z')}Endereço</h3><p>${esc(l.endereco)}</p><a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.nome}, ${l.endereco}`)}" target="_blank" rel="noopener noreferrer">Ver no mapa</a></section>
     <section><h3>${traco('M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3.500 2')}Horário de funcionamento</h3><dl>${l.horarios.map(([d, a, f], i) => `<div${i === hoje ? ' class="hoje"' : ''}><dt>${d}${i === hoje ? ' <i>hoje</i>' : ''}</dt><dd>${a} – ${f}</dd></div>`).join('')}</dl></section>`, '', 'lateral');
@@ -219,7 +219,7 @@ function resumoFinal() {
 function folhaFinalizar() {
   if (!sacola.length) { history.replaceState(null, '', '#/'); return rota(); }
   const ent = perfil.tipo !== 'retirada', fora = ent && perfil.bairro === '__outro', f = C.loja.minimo - subtotal();
-  const pg = { credito: 'Cartão de crédito', debito: 'Cartão de débito', dinheiro: 'Dinheiro', pix: 'Pix' };
+  const pg = { credito: 'Cartão de crédito', debito: 'Cartão de débito', dinheiro: 'Dinheiro', pix: 'Pix na maquininha' };
   folha('Finalizar pedido', `<div class="seg" role="radiogroup" aria-label="Como receber"><label><input type="radio" name="tipo" value="entrega"${ent ? ' checked' : ''}>Entrega</label><label><input type="radio" name="tipo" value="retirada"${ent ? '' : ' checked'}>Retirar na loja</label></div>
     <div class="bloco" style="margin-top:12px"><h3>${ent ? 'Onde entregamos?' : 'Onde retirar'}</h3>${ent ? `
       <label class="campo${erroCampo.bairro ? ' ruim' : ''}" style="margin-top:0">Bairro<select id="bairro" data-perfil="bairro"><option value="">Escolha seu bairro</option>${Object.entries(C.loja.bairros).map(([b, t]) => `<option value="${esc(b)}"${perfil.bairro === b ? ' selected' : ''}>${esc(b)} · ${reais(t)}</option>`).join('')}<option value="__outro"${fora ? ' selected' : ''}>Outro bairro</option></select>${erroCampo.bairro ? `<span class="msg">${esc(erroCampo.bairro)}</span>` : ''}</label>
